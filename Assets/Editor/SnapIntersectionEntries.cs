@@ -39,7 +39,7 @@ public static class SnapIntersectionEntries
     [MenuItem("Tools/Road Network/Snap Intersection Entry Knots to Roads")]
     public static void Run()
     {
-        var reg = Object.FindFirstObjectByType<LaneRegistry>();
+        var reg = Object.FindAnyObjectByType<LaneRegistry>();
         if (reg == null) { Debug.LogError("[SnapIntEntry] LaneRegistry not found."); return; }
 
         if (reg.nodeMap == null || reg.nodeMap.Length == 0 ||

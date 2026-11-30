@@ -22,7 +22,7 @@ namespace HMI_Hub_Template
         public void Rebuild()
         {
             _entries.Clear();
-            foreach (var tlv in FindObjectsByType<TrafficLightView>(FindObjectsSortMode.None))
+            foreach (var tlv in FindObjectsByType<TrafficLightView>())
             {
                 _entries.Add(new Entry
                 {

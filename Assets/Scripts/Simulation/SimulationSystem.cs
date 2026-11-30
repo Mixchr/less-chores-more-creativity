@@ -72,7 +72,7 @@ namespace HMI_Hub_Template
             InitializeTraffic();
             InitializePedestrians();
 
-            _intersections = GameObject.FindObjectsByType<IntersectionController>(FindObjectsSortMode.None).ToList();
+            _intersections = GameObject.FindObjectsByType<IntersectionController>().ToList();
         }
 
         private void InitializeTraffic()
@@ -126,7 +126,7 @@ namespace HMI_Hub_Template
         private void InitializePedestrians()
         {
             _crosswalkLaneIds.Clear();
-            var pedTags = UnityEngine.Object.FindObjectsByType<PedestrianSplineTagComponent>(FindObjectsSortMode.None);
+            var pedTags = UnityEngine.Object.FindObjectsByType<PedestrianSplineTagComponent>();
             foreach (var tag in pedTags)
             {
                 if (!tag.isCrosswalk) continue;

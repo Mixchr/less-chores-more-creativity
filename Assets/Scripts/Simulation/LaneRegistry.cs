@@ -224,8 +224,8 @@ Profiler.EndSample();
         [ContextMenu("Bake Node Map")]
         public void BakeNodeMap()
         {
-            var vehicleTags = Object.FindObjectsByType<RoadSplineTagComponent>(FindObjectsSortMode.InstanceID);
-            var pedestrianTags = Object.FindObjectsByType<PedestrianSplineTagComponent>(FindObjectsSortMode.InstanceID);
+            var vehicleTags = Object.FindObjectsByType<RoadSplineTagComponent>();
+            var pedestrianTags = Object.FindObjectsByType<PedestrianSplineTagComponent>();
 
             // exclude null entries (CM-1674).
             var validVehicleLanes = new List<SplineContainer>();

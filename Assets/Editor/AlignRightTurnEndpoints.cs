@@ -40,7 +40,7 @@ public static class AlignRightTurnEndpoints
     [MenuItem("Tools/Road Network/Align Right Turn Endpoints")]
     public static void Run()
     {
-        var reg = Object.FindFirstObjectByType<LaneRegistry>();
+        var reg = Object.FindAnyObjectByType<LaneRegistry>();
         if (reg == null) { Debug.LogError("[AlignRightTurns] LaneRegistry not found."); return; }
 
         if (reg.nodeMap == null || reg.nodeMap.Length == 0 ||
