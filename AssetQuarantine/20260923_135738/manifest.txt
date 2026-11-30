@@ -1,0 +1,199 @@
+# Unused Asset Cleanup quarantine
+# 2026-09-23 13:57:38Z
+# Restore with Tools > Unused Asset Cleanup > Restore From Quarantine
+
+Assets/Textures/Road_Height.png
+Assets/Textures/Skybox_texture_1.png
+Assets/Modules/Cluster/Art/Dials/OuterCircle.png
+Assets/Modules/Cluster/Art/Dials/Usage/GlassCasing.png
+Assets/Modules/Shared/UI/ADASUI/ADAS OpacityDark3.png
+Assets/Modules/Cluster/Art/Dials/MiddleCircle.png
+Assets/Modules/Cluster/Art/Dials/InnerCircle.png
+Assets/Modules/Cluster/Art/Dials/OrigBackgroundFull.png
+Assets/Modules/Shared/UI/MusicCover.png
+Assets/Modules/Cluster/Art/Dials/OuterCircleWhite2.png
+Assets/Modules/Shared/UI/Glass/TopBarFrame.png
+Assets/Modules/Shared/UI/Circle_FrostedGlass.png
+Assets/Modules/Shared/UI/Gradient_100_25_40r_2.png
+Assets/Modules/Shared/UI/Gradient_100_25.png
+Assets/Modules/Shared/UI/Gradient_100_50_40r.png
+Assets/Scenes/HVAC/ReflectionProbe-reflectionHDR.exr
+Assets/Modules/Shared/UI/Circle_Gradient_128.png
+Assets/Modules/Shared/UI/Circle_Gradient3Center_128.png
+Assets/Modules/Shared/UI/Circle_Gradient2_128.png
+Assets/Modules/Shared/UI/Gradient_100_75_40r.png
+Assets/Modules/Shared/UI/Gradient_100_75.png
+Assets/Materials/Textures/Tire_spec.png
+Assets/Modules/Shared/Icons/HeatLine.png
+Assets/Modules/Shared/IconsNoStroke/Door Locked NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Bluetooth NoStroke.png
+Assets/Modules/Shared/Icons/Bluetooth.png
+Assets/Modules/Shared/IconsNoStroke/360 Camera_2 NoStroke.png
+Assets/Modules/Shared/Icons/360 Camera_2.png
+Assets/Modules/Shared/Icons/Steering wheel Heat.png
+Assets/Modules/Shared/IconsNoStroke/Steering wheel Heat NoStroke.png
+Assets/Modules/Shared/Icons/Door Open_5.png
+Assets/Modules/Shared/IconsNoStroke/Network NoStroke.png
+Assets/Modules/Shared/UI/Circle_Border_4pt_128.png
+Assets/Modules/Shared/Icons/Door Open_1.png
+Assets/Modules/Shared/Icons/Door Open_4.png
+Assets/Modules/Shared/IconsNoStroke/Location NoStroke.png
+Assets/Modules/Shared/Icons/Network.png
+Assets/Modules/Shared/Icons/Door Open_2.png
+Assets/Modules/Shared/UI/Circle_Border_2pt_128.png
+Assets/Modules/Shared/Icons/Location.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_5 NoStroke.png
+Assets/Modules/Shared/Icons/Heat Seat3.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_4 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_1 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_2 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Steering wheel NoStroke.png
+Assets/Modules/Shared/Icons/Steering wheel.png
+Assets/Modules/Shared/IconsNoStroke/Heat Seat3 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/360 Camera_1 NoStroke.png
+Assets/Modules/Shared/Icons/Door Open_8.png
+Assets/Modules/Shared/Icons/360 Camera_1.png
+Assets/Modules/Shared/Icons/Arrow Left.png
+Assets/Modules/Shared/IconsNoStroke/Charging NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Charging-1 NoStroke.png
+Assets/Modules/Shared/Icons/Charging.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_8 NoStroke.png
+Assets/Modules/Shared/Icons/Charging-1.png
+Assets/Modules/Shared/Icons/High beam Aito.png
+Assets/Modules/Shared/Icons/Door Open_7.png
+Assets/Modules/Shared/Icons/Arrow Right.png
+Assets/Modules/Shared/Icons/Heat Seat2.png
+Assets/Modules/Shared/Icons/Home2.png
+Assets/Modules/Shared/Icons/Door Open_6.png
+Assets/Modules/Shared/Icons/Gear.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_7 NoStroke.png
+Assets/Modules/Shared/Icons/Eco Mode_2.png
+Assets/Modules/Shared/IconsNoStroke/Gear NoStroke.png
+Assets/Modules/Shared/Icons/Pressure Status.png
+Assets/Modules/Shared/IconsNoStroke/Heat Seat2 NoStroke.png
+Assets/Modules/Shared/Icons/Door Open_3.png
+Assets/Modules/Shared/IconsNoStroke/Home2 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Parking NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_3 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Door Open_6 NoStroke.png
+Assets/Modules/Shared/Icons/User.png
+Assets/Modules/Shared/Icons/Warning.png
+Assets/Modules/Shared/Icons/Adaptive Cruise_1.png
+Assets/Modules/Shared/IconsNoStroke/Plug NoStroke.png
+Assets/Modules/Shared/Icons/Plug.png
+Assets/Modules/Shared/Icons/Stormy-weather.png
+Assets/Modules/Shared/Icons/Close X.png
+Assets/Modules/Shared/Icons/Autopilot.png
+Assets/Modules/Shared/UI/RoundedRectBorder_4pt_40r.png
+Assets/Modules/Shared/UI/RoundedRectBorder_2pt_40r.png
+Assets/Modules/Shared/Icons/ABS.png
+Assets/Modules/Shared/Icons/Navigation.png
+Assets/Modules/Shared/Icons/Parking.png
+Assets/Modules/Shared/Icons/High beam.png
+Assets/Modules/Shared/Icons/On-Off.png
+Assets/Modules/Shared/Icons/Front Window.png
+Assets/Modules/Shared/Icons/Heat Seat1.png
+Assets/Modules/Shared/IconsNoStroke/User NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Close X NoStroke.png
+Assets/Modules/Shared/UI/RoundedRectBorder_1pt_40r.png
+Assets/Modules/Shared/IconsNoStroke/Object Detection NoStroke.png
+Assets/Modules/Shared/Icons/Play.png
+Assets/Modules/Shared/Icons/Warning 2.png
+Assets/Modules/Shared/Icons/Object Detection.png
+Assets/Modules/Shared/Icons/Rain-Snow-weather.png
+Assets/Modules/Shared/Icons/Pause.png
+Assets/Modules/Shared/UI/RoundedRectBorder_05pt_40r.png
+Assets/Modules/Shared/Icons/Rewind.png
+Assets/Modules/Shared/Icons/Snow-weather.png
+Assets/Modules/Shared/Icons/Music.png
+Assets/Modules/Shared/IconsNoStroke/Cloudy-weather NoStroke.png
+Assets/Modules/Shared/Icons/Rear Window.png
+Assets/Modules/Shared/Icons/Volume.png
+Assets/Modules/Shared/IconsNoStroke/Heat Seat1 NoStroke.png
+Assets/Modules/Shared/Icons/Adaptive Cruise_2.png
+Assets/Modules/Shared/Icons/Cloudy-weather.png
+Assets/Modules/Shared/Icons/Home1.png
+Assets/Modules/Shared/IconsNoStroke/Rain-Snow-weather NoStroke.png
+Assets/Modules/Shared/Icons/Car.png
+Assets/Modules/Shared/Icons/F Forward.png
+Assets/Modules/Shared/IconsNoStroke/Rain-weather NoStroke.png
+Assets/Modules/Shared/Icons/Rain-weather.png
+Assets/Modules/Shared/IconsNoStroke/Volume NoStroke.png
+Assets/Modules/Shared/Icons/Fan.png
+Assets/Modules/Shared/Icons/Pressure-1.png
+Assets/Modules/Shared/Icons/Pressure.png
+Assets/Modules/Shared/IconsNoStroke/Pressure-1 NoStroke.png
+Assets/Modules/Shared/Icons/Signal.png
+Assets/Modules/Shared/Icons/Adjust.png
+Assets/Modules/Shared/IconsNoStroke/Music NoStroke.png
+Assets/Modules/Shared/Icons/Parking Lights.png
+Assets/Modules/Shared/Icons/AirFlow-Climate.png
+Assets/Modules/Shared/Icons/Signal 5G.png
+Assets/Modules/Shared/IconsNoStroke/Snow-weather NoStroke.png
+Assets/Modules/Shared/Icons/Sunny-weather.png
+Assets/Modules/Shared/Icons/Game.png
+Assets/Modules/Shared/Icons/SeatR.png
+Assets/Modules/Shared/IconsNoStroke/Repeat NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Game NoStroke.png
+Assets/Modules/Shared/Icons/Signal 4G.png
+Assets/Modules/Shared/IconsNoStroke/A-C NoStroke.png
+Assets/Modules/Shared/Icons/Signal LTE.png
+Assets/Modules/Shared/UI/Fill_40r.png
+Assets/Modules/Shared/Icons/Wrench.png
+Assets/Modules/Shared/IconsNoStroke/Wifi NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Home1 NoStroke.png
+Assets/Modules/Shared/Icons/Repeat.png
+Assets/Modules/Shared/IconsNoStroke/Signal NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/AirFlow-Climate NoStroke.png
+Assets/Modules/Shared/Icons/A-C.png
+Assets/Modules/Shared/Icons/Toggle Unlock.png
+Assets/Modules/Shared/Icons/Lane Keep.png
+Assets/Modules/Shared/IconsNoStroke/Signal 5G NoStroke.png
+Assets/Modules/Shared/Icons/Wifi.png
+Assets/Modules/Shared/IconsNoStroke/Toggle Unlock NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Wrench NoStroke.png
+Assets/Modules/Shared/Icons/Collision.png
+Assets/Modules/Shared/IconsNoStroke/Eco Mode_1 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Signal 4G NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Adjust NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Signal LTE NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Return Air NoStroke.png
+Assets/Modules/Shared/Icons/Eco Mode_1.png
+Assets/Modules/Shared/Icons/Return Air.png
+Assets/Modules/Shared/IconsNoStroke/Toggle Lock NoStroke.png
+Assets/Modules/Shared/Icons/Toggle Lock.png
+Assets/Modules/Shared/IconsNoStroke/Collision NoStroke.png
+Assets/Modules/Shared/Icons/SeatL.png
+Assets/Modules/Shared/UI/RoundedRectBorder_2pt.png
+Assets/Modules/Shared/UI/RoundedRectBorder_1pt.png
+Assets/Modules/Shared/Icons/Frunk.png
+Assets/Modules/Shared/UI/RoundedRectBorder_05pt.png
+Assets/Modules/Shared/IconsNoStroke/Trunk NoStroke.png
+Assets/Modules/Shared/Icons/Return Arrow.png
+Assets/Modules/Shared/Icons/Playlist.png
+Assets/Modules/Shared/Icons/Battery Full-1.png
+Assets/Modules/Shared/Icons/Battery Full.png
+Assets/Modules/Shared/Icons/Add.png
+Assets/Modules/Shared/Icons/Trunk.png
+Assets/Modules/Shared/UI/RoundedRectBorder_4pt.png
+Assets/Modules/Shared/IconsNoStroke/Add NoStroke.png
+Assets/Modules/Shared/Icons/Battery Middle-1.png
+Assets/Modules/Shared/IconsNoStroke/Playlist NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Battery Full-1 NoStroke.png
+Assets/Modules/Shared/Icons/Auto.png
+Assets/Modules/Shared/IconsNoStroke/Battery Middle-1 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/ADAS NoStroke.png
+Assets/Modules/Shared/Icons/Battery Low.png
+Assets/Modules/Shared/Icons/Battery Low-1.png
+Assets/Modules/Shared/UI/Gradient_100_25_40r.png
+Assets/Modules/Shared/UI/Fill_10r.png
+Assets/Modules/Shared/IconsNoStroke/Battery Low-1 NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Climate NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Others NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Top Bar NoStroke.png
+Assets/Modules/Shared/Icons/Erase.png
+Assets/Modules/Shared/IconsNoStroke/Digital Cluster NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Music Control NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Erase NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Global Navigation NoStroke.png
+Assets/Modules/Shared/IconsNoStroke/Vehicle Control NoStroke.png

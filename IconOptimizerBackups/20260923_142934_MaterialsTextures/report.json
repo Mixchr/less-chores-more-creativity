@@ -1,0 +1,215 @@
+{
+  "resized": [
+    {
+      "path": "Assets/Materials/Textures/Aluminum_Anodized_normal.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 5402093,
+      "after": 31289,
+      "type": 1,
+      "how": "straight + renormalised"
+    },
+    {
+      "path": "Assets/Materials/Textures/Anodized_mask.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 2146457,
+      "after": 13788,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/AshWood_base.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 1385117,
+      "after": 79117,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/AshWood_normal.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 5826252,
+      "after": 60616,
+      "type": 1,
+      "how": "straight + renormalised"
+    },
+    {
+      "path": "Assets/Materials/Textures/AshWood_rough.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 609165,
+      "after": 51793,
+      "type": 10,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Background.png",
+      "from": "512x512",
+      "to": "256x256",
+      "before": 139375,
+      "after": 39982,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Black_leather_fine_ao.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 1230308,
+      "after": 564,
+      "type": 10,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Black_leather_fine_base.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 1006429,
+      "after": 41867,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Black_leather_fine_normal.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 5472276,
+      "after": 42258,
+      "type": 1,
+      "how": "straight + renormalised"
+    },
+    {
+      "path": "Assets/Materials/Textures/Building_1.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 20879,
+      "after": 6267,
+      "type": 8,
+      "how": "premultiplied"
+    },
+    {
+      "path": "Assets/Materials/Textures/Building_2.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 12642,
+      "after": 3092,
+      "type": 8,
+      "how": "premultiplied"
+    },
+    {
+      "path": "Assets/Materials/Textures/Building_3.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 17920,
+      "after": 4999,
+      "type": 8,
+      "how": "premultiplied"
+    },
+    {
+      "path": "Assets/Materials/Textures/Building_7.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 19365,
+      "after": 5912,
+      "type": 8,
+      "how": "premultiplied"
+    },
+    {
+      "path": "Assets/Materials/Textures/Gray-concrete-wall.png",
+      "from": "512x512",
+      "to": "256x256",
+      "before": 301638,
+      "after": 67277,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Microfiber_fabric_ao1.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 1840707,
+      "after": 564,
+      "type": 10,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Microfiber_fabric_base.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 6743972,
+      "after": 103311,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Microfiber_fabric_normal.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 6791467,
+      "after": 156098,
+      "type": 1,
+      "how": "straight + renormalised"
+    },
+    {
+      "path": "Assets/Materials/Textures/Sedan.png",
+      "from": "512x512",
+      "to": "256x256",
+      "before": 130425,
+      "after": 41726,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Sedan_inverted.png",
+      "from": "512x512",
+      "to": "256x256",
+      "before": 137697,
+      "after": 43369,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/ShdwDecal.png",
+      "from": "512x512",
+      "to": "256x256",
+      "before": 40319,
+      "after": 11184,
+      "type": 8,
+      "how": "premultiplied"
+    },
+    {
+      "path": "Assets/Materials/Textures/Tire_base.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 460664,
+      "after": 891,
+      "type": 0,
+      "how": "straight"
+    },
+    {
+      "path": "Assets/Materials/Textures/Tire_normal.png",
+      "from": "1024x1024",
+      "to": "256x256",
+      "before": 5874577,
+      "after": 47544,
+      "type": 1,
+      "how": "straight + renormalised"
+    }
+  ],
+  "skipped": [],
+  "failed": [],
+  "summary": {
+    "folder": "Assets/Materials/Textures",
+    "target": "256x256",
+    "resized": 22,
+    "skipped": 0,
+    "failed": 0,
+    "disk_before_mb": 43.5,
+    "disk_after_mb": 0.81,
+    "saved_mb": 42.68,
+    "backup": "D:\\git\\unityProjects\\hmi-hub-template\\IconOptimizerBackups\\20260923_142934_MaterialsTextures"
+  }
+}

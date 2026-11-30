@@ -1,0 +1,21 @@
+{
+  "name": "com.unity.template.hmi",
+  "displayName": "Industry HMI Template",
+  "version": "1.0.4",
+  "type": "template",
+  "host": "hub",
+  "unity": "6000.7",
+  "description": "A template that contains a functional example of an HMI meant for cars. The HMI includes screens to control the car's setup (doors, hood, etc.), an ADAS (self-driving visualization) screen, climate control, and separate speed and energy clusters.",
+  "dependencies": {
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.cinemachine": "6.7.0",
+    "com.unity.inputsystem": "6.7.0",
+    "com.unity.render-pipelines.universal": "17.7.0",
+    "com.unity.splines": "2.9.2",
+    "com.unity.test-framework": "1.9.0",
+    "com.unity.ide.rider": "3.1.0",
+    "com.unity.ide.visualstudio": "2.0.29",
+    "com.unity.ugui": "2.7.0"
+  },
+  "unityRelease": "0f1"
+}
