@@ -13,6 +13,52 @@ playground repo, with import, project-list and `.env` support added), plus one p
 must carry an `X-Pipeline-Explorer: 1` header, so other websites can't use
 your token through it.
 
+## Quick start
+
+1. Install the .NET 10 SDK and the [Unity CLI](https://docs.unity.com/en-us/unity-cli/use-unity-cli), then sign in:
+   `unity auth login`.
+2. Copy `Tools/.env.example` to `Tools/.env` and set `ORG_ID`, `PROJECT_ID` and `GIT_REPO_URL`
+   (`UNITY_JWT` can stay empty when you sign in with the Unity CLI).
+3. `dotnet run --project Tools/PipelineExplorer`, then open <http://127.0.0.1:5280>.
+4. Click the account button in the header to check the account and pick the org, then pick the project.
+5. **Source control…**: connect the GitHub repo (or **Use** a connection made in the dashboard), then
+   **New workbench** on a branch.
+
+## Sign in (Unity account)
+
+The Explorer signs in with the Unity CLI's **active account**: the server runs `unity auth token`,
+exchanges it for a pipeline user JWT and refreshes it in the background. No token passes through the
+page. A token in `.env` (`UNITY_JWT`) or one pasted in the page is the fallback.
+
+The header button shows the active account's email. It opens the **Unity account** dialog
+(`accounts.js`, `AccountEndpoints.cs`):
+
+- **Accounts**: every account the CLI has stored. **Switch** makes one active (`unity auth switch`);
+  a signed-out account shows **Sign in**. **Add another account** runs `unity auth login`, which opens
+  Unity sign-in in the browser (waits up to 5 minutes).
+- **Organization**: the active account's orgs (`unity cloud org`), with search, its role and the
+  current one marked. Pick one and **Open organization** (or double-click), then pick a project.
+
+Each account sees its own orgs. A 403 on an org usually means the wrong account is active, or an org
+from another account is still selected: switch here. The CLI is found at `UNITY_CLI`, else
+`~/.unity/bin/unity`, else `unity` on the `PATH`.
+
+## Source control (GitHub)
+
+**Source control…** in the header (`sourcecontrol.js`, `SourceControlEndpoints.cs`) works like the
+dashboard's "Manage source control":
+
+- Paste a GitHub personal access token (fine-grained, Contents read and write) and **Check token**: the
+  server lists the repos it reaches from `api.github.com`.
+- **Save** makes a Build Automation VCS connection for the chosen repo. New workbenches use it, so they
+  can publish back to git.
+- **This project's connections** lists the existing ones: **Validate** checks one, **Use** picks it.
+
+The token goes only to GitHub and Build Automation. It is never stored or logged.
+
+> 🟡 Known issue: **Save** can fail with Build Automation `422` (code 57). Make the connection in the
+> Unity Cloud dashboard instead, then **Use** it here.
+
 ## Run
 
 The app reads `Tools/.env`, the same file `Tools/pipeline.http` uses (copy
@@ -26,8 +72,8 @@ dotnet run --project Tools/PipelineExplorer
 ```
 
 Then open <http://127.0.0.1:5280>. After you put a fresh token in `.env`,
-press **Reload config**. A pasted token and the last org/project you picked are kept for your Windows
-account (`%LOCALAPPDATA%\PipelineExplorer`), so other clients, like the
+press **Reload config**. A pasted token and the last org/project you picked are kept for your user account
+(`%LOCALAPPDATA%\PipelineExplorer` on Windows, `~/Library/Application Support/PipelineExplorer` on macOS), so other clients, like the
 [Blender add-on](../BlenderPipeline), work as soon as the app starts.
 
 Stop the app before rebuilding: while it runs it locks
@@ -130,6 +176,8 @@ Build Profile** recreates its scene and profile).
 | In the page | API |
 | --- | --- |
 | **Org ID** / **Project** | `GET staging.services.unity.com/api/unity/legacy/v1/organizations/{org}` (name) and `…/{org}/projects?limit&offset` (internal host; archived projects hidden). The pick is remembered in this browser; `.env` isn't changed. **Enter project ID…** takes any UUID. |
+| Account button / **Unity account** | `GET /api/accounts` (`unity auth accounts`), `POST /api/accounts/switch` (`unity auth switch`, then signs in again; `409 needsLogin` for a signed-out account), `POST /api/accounts/login` (`unity auth login`), `GET /api/accounts/orgs` (`unity cloud org`). |
+| **Source control…** | `POST /api/github/repos` (`api.github.com/user` and `/user/repos`), `POST /api/github/branches`, and the Build Automation connections below. |
 | Status bar / **Activity** | Every action is an operation with steps: project service start-up, workbench creation, validation (head, validation status), uploads, saves, previews. Activity lists them with the calls each made. |
 | Drop files on a folder | Upload as blobs, then `POST …/batch` into existing folders (a transaction when the folder is new): one new revision, which the panel follows until it validates. Then the tree shows it and selects the file. `.meta` files and folders can't be dropped. |
 | Project service pill / **Start service** | `GET …/projectservice/status`, `POST …/projectservice/start` (internal host). If the service is down when the workbenches are listed, the page follows its start and lists them again. |
