@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Top configuration: who and what the examples work on. -->
+  <header class="config">
+    <div class="config-row">
+      <div class="brand">
+        <svg width="17" height="18" viewBox="0 0 46.236 49.767" aria-hidden="true"><path d="M44.458 10.299l1.778 1.027v21.667l-7.111-3.958v-9.646l-12.497 6.871v13.466l8.629-4.705 7.351 4.094-17.834 9.718-1.711.934-1.709-.944L3.587 38.997l7.35-4.063 8.58 4.747V26.253L7.111 19.403v9.524L0 32.858V11.326l1.778-1.027L19.521.038v8.215l-8.74 5.053 12.295 6.791 12.362-6.798-8.806-5.087V0z" fill="currentColor"/></svg>
+        Pipeline Explorer
+      </div>
+      <label class="field-inline"><span>Org</span>
+        <input id="org" size="14" placeholder="numeric org id" title="Your org's numeric id">
+      </label>
+      <button id="loadOrg" class="btn small">Load</button>
+      <span id="orgName" class="muted small"></span>
+      <label class="field-inline"><span>Project</span><select id="projectSel"></select></label>
+      <span class="grow"></span>
+      <button id="service" class="pill" title="Project service">project service …</button>
+      <button id="startService" class="btn small">Start service</button>
+      <button id="token" class="pill" title="Paste a bearer token">no token</button>
+      <button id="changeToken" class="btn small" title="Unity account: switch account or sign in to another">Sign in</button>
+      <button id="reload" class="btn small ghost" title="Re-read .env">Reload config</button>
+    </div>
+    <div class="config-row">
+      <button id="sourceControl" class="btn small" type="button" title="Manage source control: the GitHub repo workbenches are made from"><i class="ph ph-git-branch"></i> <span>Source control…</span></button>
+      <label class="field-inline"><span>Branch</span><select id="branch" title="Branches of the repo (refreshed when you open this list)"></select></label>
+      <button id="refreshBranches" class="btn small ghost" type="button" title="Refresh the branches and workbenches" aria-label="Refresh the branches and workbenches"><i class="ph ph-arrow-clockwise"></i></button>
+      <label class="field-inline"><span>Workbench</span><select id="workbench"></select></label>
+      <button id="newWorkbench" class="btn small">New workbench</button>
+      <button id="deleteWorkbench" class="btn small danger">Delete</button>
+      <button id="updateWorkbench" class="btn small primary" hidden title="Bring this workbench up to date with its git branch">Update from git…</button>
+      <button id="publishWorkbench" class="btn small" title="Push this workbench's changes to the git branch it was made from">Publish to git…</button>
+      <span id="readiness" class="pill">no workbench</span>
+      <span class="grow"></span>
+      <label class="field-inline"><span>Environment</span><select id="environment"></select></label>
+      <select id="platform" aria-label="Platform for a new environment">
+        <option>Windows64</option><option>Linux64</option><option>MacOS64</option><option>iOS</option><option>Android</option><option>WebGL</option>
+      </select>
+      <button id="addEnvironment" class="btn small">Add</button>
+    </div>
+  </header>
+
+  <nav class="examples" id="examples" role="tablist" aria-label="Examples"></nav>
+  <div class="notices">
+    <div id="banner" class="banner" hidden></div>
+    <!-- Creating a workbench, or waiting for one: visible in every example until it's done (or dismissed). -->
+    <div id="wbStrip" class="wbstrip" hidden aria-live="polite"></div>
+  </div>
+
+  <!-- Explorer: browse a workbench, inspect assets, preview them. -->
+  <main class="view work explorer" id="view-explorer" data-example="explorer">
+    <aside class="col files" aria-label="Files">
+      <div class="col-head">Files <span class="grow"></span><span class="mono plain" id="exRev"></span></div>
+      <ul class="tree" id="exTree"></ul>
+    </aside>
+    <section class="col folder" aria-label="Folder" id="exFolder">
+      <div class="folder-head">
+        <div class="path" id="exPath">Pick a folder</div>
+        <span class="grow"></span>
+        <label class="switch"><input type="checkbox" id="showMeta"> .meta files</label>
+        <input class="filter" id="exFilter" type="search" placeholder="Filter this folder" aria-label="Filter this folder">
+      </div>
+      <div class="rows-head" aria-hidden="true"><span></span><span>Name</span><span>Preview archive</span></div>
+      <ul class="rows" id="exRows" role="listbox" aria-label="Folder contents"></ul>
+      <p class="drop-hint muted small">Drop files on a folder (here or in the tree) to add them as a new revision.</p>
+    </section>
+    <div class="splitter" id="exSplit" role="separator" aria-orientation="vertical" aria-label="Resize the asset panel" tabindex="0"
+      title="Drag to resize the asset panel. Double-click to reset it to half the window."></div>
+    <aside class="col inspector" aria-label="Asset" id="exInspector">
+      <div class="insp-empty muted" id="exEmpty">Pick a file to see its details, preview it, and see its calls.</div>
+      <div id="exAsset" hidden>
+        <div class="insp-head">
+          <div class="insp-title"><span class="kind" id="exKind"></span><h1 id="exName"></h1></div>
+          <div class="insp-sub"><span class="mono" id="exGuid"></span><button class="copy" id="exCopyGuid" type="button">Copy GUID</button></div>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" data-tab="details" type="button">Details</button>
+            <button class="tab" role="tab" data-tab="viewer" type="button">Viewer <span id="exViewerBadge"></span></button>
+            <button class="tab" role="tab" data-tab="comments" type="button">Comments <span class="badge num" id="exCommentsBadge" hidden></span></button>
+            <button class="tab" role="tab" data-tab="inspector" type="button">Inspector <span class="dot warn" id="exInspectorBadge" title="Unsaved changes" hidden></span></button>
+            <button class="tab" role="tab" data-tab="calls" type="button">Calls <span class="badge num" id="exCallsBadge">0</span></button>
+          </div>
+        </div>
+        <div class="insp-body" id="exDetails" data-panel="details"></div>
+        <div class="insp-body" id="exViewer" data-panel="viewer" hidden>
+          <div class="stage-wrap">
+            <div class="stage"><iframe id="exPlayer" title="Scene Preview player" allow="fullscreen"></iframe><iframe id="exScenePlayer" title="Scene Viewer player" allow="fullscreen; pointer-lock" hidden></iframe><div class="stage-overlay" id="exStageOverlay" hidden></div></div>
+            <div class="stage-bar" id="exStageBar"></div>
+          </div>
+          <div id="exViewerInfo"></div>
+        </div>
+        <div class="insp-body" id="exComments" data-panel="comments" hidden></div>
+        <!-- Inspector (edit.js): the asset's objects, and the selected one's values to edit. -->
+        <div class="insp-body inspect" id="exInspect" data-panel="inspector" hidden>
+          <section class="objects" aria-label="Objects" id="edObjects"></section>
+          <section class="values-col" aria-label="Values" id="edInspector"></section>
+        </div>
+        <div class="insp-body" id="exCalls" data-panel="calls" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Compare branches: one asset, two branches, two viewers. -->
+  <main class="view work compare" id="view-compare" data-example="compare" hidden>
+    <aside class="col files" aria-label="Files">
+      <div class="col-head">Files <span class="grow"></span><span class="mono plain" id="cmRev"></span></div>
+      <ul class="tree" id="cmTree"></ul>
+    </aside>
+    <section class="col comparison" aria-label="Comparison" id="cmMain">
+      <div class="insp-empty muted">Pick an asset, then a branch to compare it with.</div>
+    </section>
+  </main>
+
+  <!-- Level editor: a scene rebuilt in its own WebGL runtime; add and move prefabs; save it back. -->
+  <main class="view work level" id="view-level" data-example="level" hidden>
+    <aside class="col files" aria-label="Scenes and prefabs">
+      <div class="col-head">Scenes and prefabs <span class="grow"></span><span class="mono plain" id="leRev"></span></div>
+      <p class="muted small" style="margin:8px 16px 0">Click a .unity scene to open it. Drag a prefab into the view to add it.</p>
+      <ul class="tree" id="leTree"></ul>
+    </aside>
+    <section class="col level-stage" aria-label="Scene">
+      <div class="folder-head" id="leHead"></div>
+      <div class="level-view">
+        <iframe id="lePlayer" title="Level editor"></iframe>
+        <div class="stage-overlay center" id="leOverlay"></div>
+      </div>
+    </section>
+    <aside class="col inspector" aria-label="Objects">
+      <div class="changebar" id="leBar"></div>
+      <div id="leTransform"></div>
+      <div style="padding:8px 16px 0"><input class="filter" id="leFilter" type="search" placeholder="Filter objects" aria-label="Filter objects" style="width:100%"></div>
+      <ul class="otree" id="leList"></ul>
+    </aside>
+  </main>
+
+  <!-- Co-authoring: people and agents edit one scene with Unity CLI commands (coauthor.js). -->
+  <main class="view work coauthor" id="view-coauthor" data-example="coauthor" hidden>
+    <aside class="col files" aria-label="Scenes, prefabs and people">
+      <div class="col-head">People <span class="grow"></span><button class="btn small ghost" id="coName" type="button"></button></div>
+      <ul class="co-people" id="coPeople"></ul>
+      <div class="col-head">Hierarchy <span class="grow"></span><span class="mono plain" id="coCount"></span></div>
+      <div style="padding:6px 16px 0"><input class="filter" id="coFilter" type="search" placeholder="Filter objects" aria-label="Filter objects" style="width:100%"></div>
+      <ul class="otree co-hier" id="coHier"></ul>
+      <div class="col-head">Scenes and prefabs <span class="grow"></span><span class="mono plain" id="coRev"></span></div>
+      <p class="muted small" style="margin:8px 16px 0">Click a .unity scene to join it. Drag a prefab into the view to add it.</p>
+      <ul class="tree" id="coTree"></ul>
+    </aside>
+    <section class="col level-stage" aria-label="Scene">
+      <div class="folder-head" id="coHead"></div>
+      <div class="level-view">
+        <iframe id="coPlayer" title="Co-authoring view"></iframe>
+        <div class="stage-overlay center" id="coOverlay"></div>
+      </div>
+      <div class="changebar" id="coBar"></div>
+    </section>
+    <aside class="col inspector co-side" aria-label="Commands">
+      <section class="co-claude" aria-label="Ask Claude">
+        <div class="col-head">Ask Claude <span class="grow"></span><span class="muted small" id="coClaudeState"></span></div>
+        <form class="co-ask" id="coAskForm">
+          <textarea id="coAsk" rows="2" placeholder="Put a ring of six barrels around the tower, and make the tower twice as tall" aria-label="What should Claude change?"></textarea>
+          <button class="btn small primary" type="submit">Ask</button>
+        </form>
+        <ul class="co-claude-log" id="coClaude"></ul>
+      </section>
+      <form class="co-form" id="coForm">
+        <input id="coInput" list="coCommands" autocomplete="off" spellcheck="false" placeholder="create_gameobject --name Crate --primitive cube" aria-label="A Unity CLI command">
+        <button class="btn small primary" type="submit">Run</button>
+      </form>
+      <datalist id="coCommands"></datalist>
+      <div id="coSelection"></div>
+      <div class="col-head">Activity</div>
+      <ul class="co-feed" id="coFeed"></ul>
+    </aside>
+  </main>
+
+  <!-- Animations (animations.js): every clip in the workbench, played in the animation viewer's WebGL runtime. -->
+  <main class="view work anim" id="view-animations" data-example="animations" hidden>
+    <aside class="col files" aria-label="Animations">
+      <div class="col-head">Animations <span class="grow"></span><span class="mono plain" id="avRev"></span>
+        <button class="btn small ghost" id="avRefresh" type="button" title="Read the workbench again" aria-label="Read the workbench again"><i class="ph ph-arrow-clockwise"></i></button></div>
+      <div style="padding:8px 16px 0"><input class="filter" id="avFilter" type="search" placeholder="Filter clips" aria-label="Filter clips" style="width:100%"></div>
+      <ul class="otree" id="avList"></ul>
+    </aside>
+    <section class="col level-stage" aria-label="Preview">
+      <div class="folder-head" id="avHead"></div>
+      <div class="level-view">
+        <iframe id="avPlayer" title="Animation viewer"></iframe>
+        <div class="stage-overlay center" id="avOverlay"></div>
+      </div>
+    </section>
+    <aside class="col inspector" aria-label="Clip" id="avDetails"></aside>
+  </main>
+
+  <main class="view blank" id="view-custom" hidden></main>
+
+  <footer class="status" id="status" aria-live="polite">
+    <div class="now" id="now"></div>
+    <div class="counts" id="counts"></div>
+    <button class="btn small" id="activityBtn" type="button" aria-expanded="false">Activity</button>
+  </footer>
+
+  <section class="drawer" id="drawer" hidden aria-label="Activity">
+    <div class="col">
+      <div class="col-head">Operations <span class="grow"></span>
+        <label class="switch plain"><input type="checkbox" id="showPolls"> polling</label>
+      </div>
+      <ol class="ops" id="ops"></ol>
+    </div>
+    <div class="col">
+      <div class="col-head">Exchange <span class="grow"></span><button class="btn small" id="copyCurl" type="button" disabled>Copy as curl</button></div>
+      <pre class="code exchange" id="exchange">Select a call to see the full request and response. The token is redacted.</pre>
+    </div>
+  </section>
+
+  <div class="popover newex" id="newex" hidden role="dialog" aria-label="New example">
+    <h3>New example</h3>
+    <label>Name <input id="exNewName" maxlength="40" placeholder="Batch reimport"></label>
+    <label>What it shows <textarea id="exNewDesc" rows="2" maxlength="160" placeholder="Reimport every texture in a folder for Android and compare sizes."></textarea></label>
+    <div class="err" id="exNewErr" hidden>Give the example a name.</div>
+    <div class="row-end"><button class="btn small" id="exNewCancel" type="button">Cancel</button><button class="btn small primary" id="exNewCreate" type="button">Add tab</button></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="viewer.js"></script>
+  <script src="comments.js"></script>
+  <script src="explorer.js"></script>
+  <script src="edit.js"></script>
+  <script src="compare.js"></script>
+  <script src="leveleditor.js"></script>
+  <script src="coauthor.js"></script>
+  <script src="animations.js"></script>
+  <script src="sourcecontrol.js"></script>
+  <script src="accounts.js"></script>
+  <script>App.boot();</script>
+</body>
+</html>

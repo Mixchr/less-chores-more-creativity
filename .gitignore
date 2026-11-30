@@ -98,3 +98,8 @@ CLAUDE.md
 /Assets/Tests.meta
 /Assets/Scripts/Unity.IndustryHMITemplate.Runtime.asmdef
 /Assets/Scripts/Unity.IndustryHMITemplate.Runtime.asmdef.meta
+
+# Pipeline Explorer (local tool)
+Tools/**/bin/
+Tools/**/obj/
+Tools/.env
