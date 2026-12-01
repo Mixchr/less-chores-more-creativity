@@ -68,8 +68,8 @@ namespace Modules.BodyControl.Scripts
 
         private void Awake()
         {
-            _camera = Object.FindFirstObjectByType<Camera>();
-            _orbitalFollow = Object.FindFirstObjectByType<CinemachineOrbitalFollow>();
+            _camera = Object.FindAnyObjectByType<Camera>();
+            _orbitalFollow = Object.FindAnyObjectByType<CinemachineOrbitalFollow>();
             if (_orbitalFollow != null)
             {
                 _lastHAxis = _orbitalFollow.HorizontalAxis.Value;

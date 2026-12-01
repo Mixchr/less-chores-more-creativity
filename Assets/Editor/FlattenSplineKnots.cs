@@ -18,7 +18,7 @@ public static class FlattenSplineKnots
     {
         int fixedKnots = 0, fixedSplines = 0;
 
-        var tags = Object.FindObjectsByType<RoadSplineTagComponent>(FindObjectsSortMode.InstanceID);
+        var tags = Object.FindObjectsByType<RoadSplineTagComponent>();
         foreach (var tag in tags)
         {
             var sc = tag.GetComponent<SplineContainer>();

@@ -40,7 +40,7 @@ public static class SmoothIntersectionTurns
     {
         int rebuilt = 0, fallback = 0, skipped = 0;
 
-        var tags = Object.FindObjectsByType<RoadSplineTagComponent>(FindObjectsSortMode.InstanceID);
+        var tags = Object.FindObjectsByType<RoadSplineTagComponent>();
         foreach (var tag in tags)
         {
             if (!tag.isIntersection) continue;

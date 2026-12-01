@@ -38,7 +38,7 @@ public static class SnapRoadSplinesToIntersections
     [MenuItem("Tools/Road Network/Snap Road Endpoints to Intersections")]
     public static void SnapEndpoints()
     {
-        var reg = Object.FindFirstObjectByType<LaneRegistry>();
+        var reg = Object.FindAnyObjectByType<LaneRegistry>();
         if (reg == null) { Debug.LogError("[SnapRoad] LaneRegistry not found."); return; }
 
         if (reg.nodeMap == null || reg.nodeMap.Length == 0 ||
@@ -108,7 +108,7 @@ public static class SnapRoadSplinesToIntersections
         }
 
         // ── Pass 3: Y = 0 on every knot ─────────────────────────────────
-        foreach (var tag in Object.FindObjectsByType<RoadSplineTagComponent>(FindObjectsSortMode.InstanceID))
+        foreach (var tag in Object.FindObjectsByType<RoadSplineTagComponent>())
         {
             var sc = tag.GetComponent<SplineContainer>();
             if (sc == null) continue;

@@ -8,7 +8,7 @@ namespace HMI_Hub_Template
 
         private static T FindInstance()
         {
-            return (T)FindFirstObjectByType(typeof(T));
+            return (T)FindAnyObjectByType(typeof(T));
         }
 
         public static T Instance

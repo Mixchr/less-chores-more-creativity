@@ -56,7 +56,7 @@ namespace RoadSystem.Editor
         {
             m_Managers.Clear();
             m_ManagerNames.Clear();
-            var found = Object.FindObjectsByType<RoadNetworkManager>(FindObjectsSortMode.None);
+            var found = Object.FindObjectsByType<RoadNetworkManager>();
             foreach (var m in found)
             {
                 m_Managers.Add(m);

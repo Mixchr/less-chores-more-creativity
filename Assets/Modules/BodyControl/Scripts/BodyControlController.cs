@@ -68,7 +68,7 @@ namespace Modules.BodyControl.Scripts
 #if UNITY_6000_4_OR_NEWER
             _interestPoints = FindObjectsByType<InterestPoint>();
 #else
-            _interestPoints = FindObjectsByType<InterestPoint>(FindObjectsSortMode.None);
+            _interestPoints = FindObjectsByType<InterestPoint>();
 #endif
         }
     }

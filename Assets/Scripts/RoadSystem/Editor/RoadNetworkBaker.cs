@@ -248,12 +248,12 @@ namespace RoadSystem.Editor
             }
         }
 
+        // OccluderStatic/OccludeeStatic are deprecated in Unity 6.7 (baked occlusion culling).
+        // The project bakes no occlusion data, so they had no effect and are left out.
         static StaticEditorFlags EveryStaticFlag()
         {
             return StaticEditorFlags.ContributeGI
-                 | StaticEditorFlags.OccluderStatic
                  | StaticEditorFlags.BatchingStatic
-                 | StaticEditorFlags.OccludeeStatic
                  | StaticEditorFlags.ReflectionProbeStatic;
         }
 
