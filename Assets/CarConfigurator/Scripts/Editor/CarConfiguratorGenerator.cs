@@ -690,14 +690,16 @@ namespace CarConfig.EditorTools
             var configGo = new GameObject("Car Configurator");
             var doors = configGo.AddComponent<CarDoors>();
             var doorList = new List<CarDoors.Door>();
-            foreach (var (n, yaw) in new[]
+            foreach (var (n, euler) in new[]
                      {
-                         ("door_left_front_GRP_00", 62f), ("door_right_front_GRP_00", -62f),
-                         ("door_left_rear_GRP_00", 58f), ("door_right_rear_GRP_00", -58f)
+                         ("door_left_front_GRP_00", new Vector3(0f, 62f, 0f)), ("door_right_front_GRP_00", new Vector3(0f, -62f, 0f)),
+                         ("door_left_rear_GRP_00", new Vector3(0f, 58f, 0f)), ("door_right_rear_GRP_00", new Vector3(0f, -58f, 0f)),
+                         // boot lid: hinged at the top, lifts 60 degrees (same as the template's BodyControl screen)
+                         ("trunk_GRP_00", new Vector3(0f, 0f, -60f)),
                      })
             {
                 var t = FindDeep(car.transform, n);
-                if (t) doorList.Add(new CarDoors.Door { pivot = t, openEuler = new Vector3(0f, yaw, 0f) });
+                if (t) doorList.Add(new CarDoors.Door { pivot = t, openEuler = euler });
                 else log.Add("missing door " + n);
             }
             doors.doors = doorList.ToArray();
