@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/HVAC.unity
     guid: 11ce27e8fe44d4110bede905a589ed9a
+  - enabled: 1
+    path: Assets/CarConfigurator/Scenes/CarConfigurator.unity
+    guid: 36c86724bef4a3246bd03249de6a7d16
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 5605359ea372244ab95f3e6a57501b45, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: f05fd22c1c1c340829935ec237909001, type: 3}

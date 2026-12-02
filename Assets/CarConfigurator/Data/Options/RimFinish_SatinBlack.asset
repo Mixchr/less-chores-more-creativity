@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4367f2eee1d7efa4a98e77608e0badf8, type: 3}
+  m_Name: RimFinish_SatinBlack
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.MaterialOption
+  displayName: Satin Black
+  swatch: {r: 0.08235294, g: 0.08235294, b: 0.08235294, a: 1}
+  swatchAccent: {r: 0, g: 0, b: 0, a: 0}
+  price: 600
+  material: {fileID: 2100000, guid: 517cd7177ebd24d43894fccd8aa51ea2, type: 2}

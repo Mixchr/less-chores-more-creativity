@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97667a1300f1ab047ab52b5664e9e625, type: 3}
+  m_Name: Preset_Sport
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.CarPreset
+  displayName: Sport
+  description: Dark, aggressive and red-accented.
+  configuration:
+    paint: {fileID: 11400000, guid: 71a34577a8ca4cc4190294a68a0ab2a4, type: 2}
+    rimStyle: {fileID: 11400000, guid: d83f1b0ed980b2049bc3239b4730f4cc, type: 2}
+    rimFinish: {fileID: 11400000, guid: 70e51b41dcf7a3844b20feb6699aea76, type: 2}
+    calipers: {fileID: 11400000, guid: 239a9194227e91c48bcf7e462dc6b38f, type: 2}
+    upholstery: {fileID: 11400000, guid: ee720efed8ea25d4193e5974f797f7d2, type: 2}
+    seatInserts: {fileID: 11400000, guid: 78ccfdbabd473b04cad037e396820a01, type: 2}
+    interiorTrim: {fileID: 11400000, guid: 51e54faa760534f4182db16e236e9f07, type: 2}

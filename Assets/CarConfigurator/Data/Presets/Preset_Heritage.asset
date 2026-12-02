@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97667a1300f1ab047ab52b5664e9e625, type: 3}
+  m_Name: Preset_Heritage
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.CarPreset
+  displayName: Heritage
+  description: Racing green with bronze wheels.
+  configuration:
+    paint: {fileID: 11400000, guid: 2cc7af79a66febd4d87d23c0c94c9317, type: 2}
+    rimStyle: {fileID: 11400000, guid: 4c34176a8fa4e594e9f4cf6af8c482ed, type: 2}
+    rimFinish: {fileID: 11400000, guid: 51143ef07ca348e42985f2712212338d, type: 2}
+    calipers: {fileID: 11400000, guid: cab9e99f998ab0a4ca57348272fec3de, type: 2}
+    upholstery: {fileID: 11400000, guid: 148caf69aea0a8b4ebf6f1705625a0a4, type: 2}
+    seatInserts: {fileID: 11400000, guid: 3618412f7e81b4c43bb7c631fced83ed, type: 2}
+    interiorTrim: {fileID: 11400000, guid: c85e5ae4544719e418e3d28a1cf6de2f, type: 2}

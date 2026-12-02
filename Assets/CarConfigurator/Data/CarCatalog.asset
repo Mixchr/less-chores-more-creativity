@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1dd2853654b2540833702215d9e430, type: 3}
+  m_Name: CarCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.CarCatalog
+  modelName: Unity EV
+  basePrice: 54900
+  currencySymbol: $
+  paints:
+  - {fileID: 11400000, guid: 8873a9b1d3ec49e4ea8f3e6ba6bdc606, type: 2}
+  - {fileID: 11400000, guid: 4a705957d605c774abc74292e05e3e69, type: 2}
+  - {fileID: 11400000, guid: 71a34577a8ca4cc4190294a68a0ab2a4, type: 2}
+  - {fileID: 11400000, guid: c19bbdc246182614381ffe59d4bd6cb1, type: 2}
+  - {fileID: 11400000, guid: eb79890911d67bb40aa392f46b42a29d, type: 2}
+  - {fileID: 11400000, guid: 2cc7af79a66febd4d87d23c0c94c9317, type: 2}
+  - {fileID: 11400000, guid: 755edbf34c62dec4f96896d0e321d42e, type: 2}
+  - {fileID: 11400000, guid: 834611c0b391ea14d8759a2a8496e210, type: 2}
+  - {fileID: 11400000, guid: c66b3a500c013cf46974545b0dcfb808, type: 2}
+  - {fileID: 11400000, guid: 6a0cbf157fd138e41acaadfe8c029ea7, type: 2}
+  - {fileID: 11400000, guid: 20f7807e4030e5f4cb42a1ab0e024cfd, type: 2}
+  rimStyles:
+  - {fileID: 11400000, guid: 4f111cf4c56c23543a24bf166af663c7, type: 2}
+  - {fileID: 11400000, guid: f921bd0ab595e23488afcde3fcf02474, type: 2}
+  - {fileID: 11400000, guid: 4c34176a8fa4e594e9f4cf6af8c482ed, type: 2}
+  - {fileID: 11400000, guid: d83f1b0ed980b2049bc3239b4730f4cc, type: 2}
+  - {fileID: 11400000, guid: 83a23c0abde04e144b5f0a09466fd45b, type: 2}
+  rimFinishes:
+  - {fileID: 11400000, guid: 1b52b2cd182da8e4c82f7390134a688d, type: 2}
+  - {fileID: 11400000, guid: 430712ce6c4c74147a6651455f117abf, type: 2}
+  - {fileID: 11400000, guid: 70e51b41dcf7a3844b20feb6699aea76, type: 2}
+  - {fileID: 11400000, guid: ea5f385f78966394d8db2f6b3497ef37, type: 2}
+  - {fileID: 11400000, guid: 51143ef07ca348e42985f2712212338d, type: 2}
+  - {fileID: 11400000, guid: ba9b9c2548d98a148b5e1844cdb2a23d, type: 2}
+  calipers:
+  - {fileID: 11400000, guid: cab9e99f998ab0a4ca57348272fec3de, type: 2}
+  - {fileID: 11400000, guid: 239a9194227e91c48bcf7e462dc6b38f, type: 2}
+  - {fileID: 11400000, guid: fa730c3fea638e444b7750f636c0e99a, type: 2}
+  - {fileID: 11400000, guid: daa3f85c3644e0d4593e6471c4f23eeb, type: 2}
+  - {fileID: 11400000, guid: 1c63a80ddd9a07b45a2adc664805d3ac, type: 2}
+  upholstery:
+  - {fileID: 11400000, guid: 519287a2ba9b66947b1174ae85f04a0a, type: 2}
+  - {fileID: 11400000, guid: ee720efed8ea25d4193e5974f797f7d2, type: 2}
+  - {fileID: 11400000, guid: 556265c62866b7242af2955233f692bb, type: 2}
+  - {fileID: 11400000, guid: 148caf69aea0a8b4ebf6f1705625a0a4, type: 2}
+  - {fileID: 11400000, guid: 378145eeca61a834b9a3e7b74746c4fc, type: 2}
+  - {fileID: 11400000, guid: 84e50e421103ef3439b6858c745255ce, type: 2}
+  seatInserts:
+  - {fileID: 11400000, guid: 9a6390c7899a4ca4c919d1f1854d9a8c, type: 2}
+  - {fileID: 11400000, guid: c729d7ec6f641404aa4370bb27b22e25, type: 2}
+  - {fileID: 11400000, guid: 0c4d4fdee35e0864db5cd759a719e558, type: 2}
+  - {fileID: 11400000, guid: 3618412f7e81b4c43bb7c631fced83ed, type: 2}
+  - {fileID: 11400000, guid: 78ccfdbabd473b04cad037e396820a01, type: 2}
+  - {fileID: 11400000, guid: f47173f395e1fed4ea39163ff838debb, type: 2}
+  interiorTrims:
+  - {fileID: 11400000, guid: 0ba792b5a7671d54bbe8dad2562e1fed, type: 2}
+  - {fileID: 11400000, guid: 51e54faa760534f4182db16e236e9f07, type: 2}
+  - {fileID: 11400000, guid: a4b3a777c3293b74c90aded5b587c91f, type: 2}
+  - {fileID: 11400000, guid: c85e5ae4544719e418e3d28a1cf6de2f, type: 2}
+  - {fileID: 11400000, guid: 509bfb9b2c6080b49bc4fa94942d82da, type: 2}
+  presets:
+  - {fileID: 11400000, guid: 306c5d0de11c948498afe464ee3f00c0, type: 2}
+  - {fileID: 11400000, guid: a19936cb6665dc645846bce82e1d0042, type: 2}
+  - {fileID: 11400000, guid: 7edb543fbc4a91946ae0a66d14de6997, type: 2}
+  - {fileID: 11400000, guid: e82702cbf7dfb8945bd8364a12381c97, type: 2}
+  - {fileID: 11400000, guid: 2c03739dc2811e64fa9366079b427cca, type: 2}

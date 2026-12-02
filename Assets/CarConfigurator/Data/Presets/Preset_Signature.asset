@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97667a1300f1ab047ab52b5664e9e625, type: 3}
+  m_Name: Preset_Signature
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.CarPreset
+  displayName: Signature
+  description: The standard specification.
+  configuration:
+    paint: {fileID: 11400000, guid: 8873a9b1d3ec49e4ea8f3e6ba6bdc606, type: 2}
+    rimStyle: {fileID: 11400000, guid: f921bd0ab595e23488afcde3fcf02474, type: 2}
+    rimFinish: {fileID: 11400000, guid: 1b52b2cd182da8e4c82f7390134a688d, type: 2}
+    calipers: {fileID: 11400000, guid: cab9e99f998ab0a4ca57348272fec3de, type: 2}
+    upholstery: {fileID: 11400000, guid: 519287a2ba9b66947b1174ae85f04a0a, type: 2}
+    seatInserts: {fileID: 11400000, guid: c729d7ec6f641404aa4370bb27b22e25, type: 2}
+    interiorTrim: {fileID: 11400000, guid: 0ba792b5a7671d54bbe8dad2562e1fed, type: 2}

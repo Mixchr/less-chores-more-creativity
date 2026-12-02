@@ -1,0 +1,34 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="CarConfigurator.uss" />
+    <ui:VisualElement name="root" class="cc-root" picking-mode="Ignore">
+        <ui:VisualElement name="header" class="cc-header" picking-mode="Ignore">
+            <ui:Label name="model" text="UNITY EV" class="cc-brand" picking-mode="Ignore" />
+            <ui:Label text="CONFIGURATOR" class="cc-brand-sub" picking-mode="Ignore" />
+            <ui:Label name="summary" text="" class="cc-summary" picking-mode="Ignore" />
+            <ui:VisualElement name="presets" class="cc-presets" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panel" class="cc-panel">
+            <ui:VisualElement class="cc-tabs">
+                <ui:Button name="tab-exterior" text="EXTERIOR" class="cc-tab cc-tab-active" />
+                <ui:Button name="tab-interior" text="INTERIOR" class="cc-tab" />
+            </ui:VisualElement>
+            <ui:ScrollView name="sections" class="cc-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+            <ui:VisualElement class="cc-total">
+                <ui:Label text="TOTAL PRICE" class="cc-total-label" />
+                <ui:Label name="price" text="" class="cc-total-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="toolbar" class="cc-toolbar" picking-mode="Ignore">
+            <ui:Button name="view-toggle" text="Interior view" class="cc-chip cc-tool" />
+            <ui:Button name="doors-toggle" text="Open doors" class="cc-chip cc-tool" />
+            <ui:Button name="rotate-toggle" text="Auto-rotate: On" class="cc-chip cc-tool" />
+            <ui:Button name="reset-view" text="Reset view" class="cc-chip cc-tool" />
+            <ui:Button name="randomize" text="Surprise me" class="cc-chip cc-tool" />
+        </ui:VisualElement>
+
+        <ui:Label text="Drag to rotate  ·  Scroll to zoom" class="cc-hint" picking-mode="Ignore" />
+        <ui:VisualElement name="fade" class="cc-fade" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

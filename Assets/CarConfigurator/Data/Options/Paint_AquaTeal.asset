@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4367f2eee1d7efa4a98e77608e0badf8, type: 3}
+  m_Name: Paint_AquaTeal
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.MaterialOption
+  displayName: Aqua Teal
+  swatch: {r: 0.11764706, g: 0.54901963, b: 0.58431375, a: 1}
+  swatchAccent: {r: 0, g: 0, b: 0, a: 0}
+  price: 900
+  material: {fileID: 2100000, guid: 21bf88f4cce57c34d9160222e8d6ec38, type: 2}

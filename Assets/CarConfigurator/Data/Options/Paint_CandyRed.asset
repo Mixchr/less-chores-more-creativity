@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4367f2eee1d7efa4a98e77608e0badf8, type: 3}
+  m_Name: Paint_CandyRed
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.MaterialOption
+  displayName: Candy Red
+  swatch: {r: 0.70980394, g: 0.07058824, b: 0.105882354, a: 1}
+  swatchAccent: {r: 0, g: 0, b: 0, a: 0}
+  price: 1500
+  material: {fileID: 2100000, guid: 4c3d973729d798544821347a71b6abb0, type: 2}

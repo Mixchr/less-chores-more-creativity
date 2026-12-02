@@ -1,0 +1,330 @@
+/* ---------- tokens ----------
+   panel  rgba(10,13,18,0.82)   surface rgba(255,255,255,0.05)
+   text   #E8EDF2               muted   #8A94A0      accent #5CC8E8 (HMI cyan)
+*/
+
+.cc-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    color: #E8EDF2;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Inter-VariableFont_opsz,wght.ttf");
+}
+
+/* ---------- header ---------- */
+.cc-header {
+    position: absolute;
+    left: 48px;
+    top: 40px;
+    max-width: 1000px;
+}
+
+.cc-brand {
+    font-size: 34px;
+    letter-spacing: 6px;
+    color: #F2F5F8;
+    margin: 0; padding: 0;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Michroma-Regular.ttf");
+}
+
+.cc-brand-sub {
+    font-size: 12px;
+    letter-spacing: 9px;
+    color: #5CC8E8;
+    margin: 2px 0 0 3px; padding: 0;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Michroma-Regular.ttf");
+}
+
+.cc-summary {
+    font-size: 15px;
+    color: #A3ADB8;
+    margin: 14px 0 16px 0; padding: 0;
+    letter-spacing: 0.5px;
+}
+
+.cc-presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* ---------- right panel ---------- */
+.cc-panel {
+    position: absolute;
+    right: 32px;
+    top: 32px;
+    bottom: 32px;
+    width: 420px;
+    padding: 18px 8px 0 22px;
+    background-color: rgba(10, 13, 18, 0.82);
+    border-radius: 20px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.cc-tabs {
+    flex-direction: row;
+    margin: 0 14px 4px 0;
+    padding: 4px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cc-tab {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0;
+    padding: 9px 0 9px 0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8A94A0;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 10px;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Michroma-Regular.ttf");
+    transition-property: background-color, color;
+    transition-duration: 0.15s;
+}
+
+.cc-tab:hover {
+    color: #E8EDF2;
+}
+
+.cc-tab.cc-tab-active {
+    background-color: rgba(92, 200, 232, 0.16);
+    color: #E8F8FD;
+}
+
+.cc-scroll {
+    flex-grow: 1;
+}
+
+.cc-scroll .unity-scroll-view__content-container {
+    padding-right: 14px;
+    padding-bottom: 12px;
+}
+
+.cc-group {
+    margin-top: 16px;
+    padding-bottom: 6px;
+    border-bottom-width: 1px;
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+.cc-group-title {
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #F2F5F8;
+    margin: 0 0 6px 0;
+    padding: 0;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Michroma-Regular.ttf");
+}
+
+.cc-row {
+    margin: 8px 0 8px 0;
+}
+
+.cc-row-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cc-row-label {
+    font-size: 13px;
+    color: #8A94A0;
+    letter-spacing: 0.5px;
+    margin: 0; padding: 0;
+}
+
+.cc-row-value {
+    font-size: 13px;
+    color: #E8EDF2;
+    margin: 0; padding: 0;
+    -unity-text-align: middle-right;
+}
+
+.cc-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* ---------- swatches ---------- */
+.cc-swatch {
+    width: 42px;
+    height: 42px;
+    margin: 0 8px 8px 0;
+    padding: 3px;
+    border-radius: 21px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0);
+    transition-property: border-color, scale;
+    transition-duration: 0.15s;
+}
+
+.cc-swatch:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    scale: 1.06 1.06;
+}
+
+.cc-swatch.cc-selected {
+    border-color: #5CC8E8;
+}
+
+.cc-swatch-fill {
+    flex-grow: 1;
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+}
+
+.cc-swatch-accent {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+}
+
+.cc-swatch-shine {
+    position: absolute;
+    left: 4px; top: 3px;
+    width: 15px; height: 9px;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.22);
+    rotate: -30deg;
+}
+
+/* ---------- rim cards ---------- */
+.cc-card {
+    width: 116px;
+    margin: 0 8px 8px 0;
+    padding: 6px 6px 8px 6px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.10);
+    background-color: rgba(255, 255, 255, 0.04);
+    align-items: center;
+    transition-property: border-color, background-color;
+    transition-duration: 0.15s;
+}
+
+.cc-card:hover {
+    border-color: rgba(255, 255, 255, 0.30);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cc-card.cc-selected {
+    border-color: #5CC8E8;
+    background-color: rgba(92, 200, 232, 0.12);
+}
+
+.cc-card-image {
+    width: 92px;
+    height: 92px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.cc-card-label {
+    font-size: 12px;
+    color: #D5DCE3;
+    margin: 4px 0 0 0; padding: 0;
+    -unity-text-align: middle-center;
+}
+
+/* ---------- total ---------- */
+.cc-total {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 0 -22px;
+    padding: 16px 28px 18px 22px;
+    border-top-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.cc-total-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #8A94A0;
+    margin: 0; padding: 0;
+    -unity-font-definition: url("project://database/Assets/TextMesh%20Pro/Fonts/Michroma-Regular.ttf");
+}
+
+.cc-total-value {
+    font-size: 24px;
+    color: #F2F5F8;
+    margin: 0; padding: 0;
+    -unity-font-style: bold;
+}
+
+/* ---------- chips / buttons ---------- */
+.cc-chip {
+    margin: 0 8px 8px 0;
+    padding: 8px 16px 8px 16px;
+    font-size: 13px;
+    color: #D5DCE3;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 17px;
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 0.15s;
+}
+
+.cc-chip:hover {
+    background-color: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.cc-chip:active {
+    background-color: rgba(92, 200, 232, 0.25);
+}
+
+.cc-chip.cc-selected {
+    background-color: rgba(92, 200, 232, 0.18);
+    border-color: #5CC8E8;
+    color: #E8F8FD;
+}
+
+.cc-chip:disabled {
+    opacity: 0.35;
+}
+
+.cc-preset {
+    background-color: rgba(10, 13, 18, 0.62);
+    font-size: 14px;
+    padding: 9px 18px 9px 18px;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- toolbar ---------- */
+.cc-toolbar {
+    position: absolute;
+    left: 48px;
+    bottom: 36px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.cc-tool {
+    background-color: rgba(10, 13, 18, 0.62);
+}
+
+.cc-hint {
+    position: absolute;
+    left: 48px;
+    bottom: 94px;
+    font-size: 12px;
+    color: #6B7480;
+    letter-spacing: 0.5px;
+    margin: 0; padding: 0;
+}
+
+.cc-fade {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgb(0, 0, 0);
+    opacity: 0;
+    display: none;
+}

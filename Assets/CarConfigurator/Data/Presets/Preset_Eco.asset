@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97667a1300f1ab047ab52b5664e9e625, type: 3}
+  m_Name: Preset_Eco
+  m_EditorClassIdentifier: Assembly-CSharp::CarConfig.CarPreset
+  displayName: Eco
+  description: Low-drag aero wheels and a light, airy cabin.
+  configuration:
+    paint: {fileID: 11400000, guid: 4a705957d605c774abc74292e05e3e69, type: 2}
+    rimStyle: {fileID: 11400000, guid: 4f111cf4c56c23543a24bf166af663c7, type: 2}
+    rimFinish: {fileID: 11400000, guid: 70e51b41dcf7a3844b20feb6699aea76, type: 2}
+    calipers: {fileID: 11400000, guid: daa3f85c3644e0d4593e6471c4f23eeb, type: 2}
+    upholstery: {fileID: 11400000, guid: 556265c62866b7242af2955233f692bb, type: 2}
+    seatInserts: {fileID: 11400000, guid: 0c4d4fdee35e0864db5cd759a719e558, type: 2}
+    interiorTrim: {fileID: 11400000, guid: a4b3a777c3293b74c90aded5b587c91f, type: 2}
