@@ -32,13 +32,22 @@ namespace CarConfig
             public float minTargetHeight = 0.25f;
         }
 
+        /// <summary>One interior viewpoint (e.g. driver's seat, rear bench).</summary>
+        [Serializable]
+        public class Seat
+        {
+            public string name = "Front";
+            [Tooltip("Eye position in car-root local space.")]
+            public Vector3 eye = new Vector3(0.2f, 1.15f, 0.4f);
+            public float yaw = 90f;
+            public float pitch = 10f;
+        }
+
         [Serializable]
         public class InteriorSettings
         {
-            [Tooltip("Eye position in car-root local space.")]
-            public Vector3 eye = new Vector3(-0.75f, 1.12f, 0f);
-            public float yaw = 90f;
-            public float pitch = 14f;
+            [Tooltip("Interior viewpoints. The first one is the default.")]
+            public Seat[] seats = { new Seat() };
             public float minPitch = -25f;
             public float maxPitch = 50f;
             public float fov = 70f;
@@ -53,7 +62,8 @@ namespace CarConfig
         [Header("Feel")]
         public float orbitSensitivity = 0.22f;
         public float lookSensitivity = 0.12f;
-        public float zoomSensitivity = 0.0012f;
+        [Tooltip("Zoom per mouse-wheel notch (fraction of distance / field of view).")]
+        public float zoomPerNotch = 0.12f;
         public float pinchSensitivity = 0.01f;
         public float damping = 8f;
         public float fadeOutTime = 0.22f;
@@ -72,6 +82,10 @@ namespace CarConfig
 
         public event Action ViewChanged;
 
+        public int SeatIndex => _seat;
+        public Seat CurrentSeat => interior.seats != null && interior.seats.Length > 0
+            ? interior.seats[Mathf.Clamp(_seat, 0, interior.seats.Length - 1)] : new Seat();
+
         /// <summary>0 = clear, 1 = black. The UI draws a full-screen overlay with this opacity.</summary>
         public float Fade { get; private set; }
         public View CurrentView => _view;
@@ -79,6 +93,7 @@ namespace CarConfig
         Camera _cam;
         View _view = View.Exterior;
         View _pendingView;
+        int _seat, _pendingSeat;
         int _fadeState; // 0 none, 1 fading out, 2 fading in
 
         // exterior state
@@ -103,8 +118,23 @@ namespace CarConfig
         {
             if (view == _view && _fadeState == 0) return;
             _pendingView = view;
+            _pendingSeat = view == View.Interior && _view != View.Interior ? 0 : _seat; // enter at the default seat
             _fadeState = 1;
         }
+
+        /// <summary>Moves to an interior seat (fading if already inside, otherwise entering the interior view).</summary>
+        public void SetSeat(int index)
+        {
+            int count = interior.seats != null ? interior.seats.Length : 0;
+            if (count == 0) return;
+            index = (index % count + count) % count;
+            if (_view == View.Interior && index == _seat && _fadeState == 0) return;
+            _pendingView = View.Interior;
+            _pendingSeat = index;
+            _fadeState = 1;
+        }
+
+        public void NextSeat() => SetSeat(_seat + 1);
 
         public void ToggleView() => SetView(_view == View.Exterior ? View.Interior : View.Exterior);
 
@@ -135,10 +165,11 @@ namespace CarConfig
 
         void ResetInterior(bool snap)
         {
-            _goalIYaw = _iYaw + Mathf.DeltaAngle(_iYaw, interior.yaw);
-            _goalIPitch = interior.pitch;
+            var seat = CurrentSeat;
+            _goalIYaw = _iYaw + Mathf.DeltaAngle(_iYaw, seat.yaw);
+            _goalIPitch = seat.pitch;
             _goalIFov = interior.fov;
-            if (snap) { _iYaw = interior.yaw; _iPitch = _goalIPitch; _iFov = _goalIFov; _goalIYaw = _iYaw; }
+            if (snap) { _iYaw = seat.yaw; _iPitch = _goalIPitch; _iFov = _goalIFov; _goalIYaw = _iYaw; }
         }
 
         static bool Blocked(Vector2 pos) => PointerBlocked != null && PointerBlocked(pos);
@@ -168,6 +199,7 @@ namespace CarConfig
                 if (Fade >= 1f)
                 {
                     _view = _pendingView;
+                    _seat = _pendingSeat;
                     if (_view == View.Interior) ResetInterior(true);
                     foreach (var r in hideInInterior) if (r) r.enabled = _view != View.Interior;
                     _fadeState = 2;
@@ -226,7 +258,9 @@ namespace CarConfig
                     float scroll = mouse.scroll.ReadValue().y;
                     if (Mathf.Abs(scroll) > 0.01f && !Blocked(mouse.position.ReadValue()))
                     {
-                        zoom += scroll * zoomSensitivity;
+                        // Normalise: some platforms report 120 per notch, others 1.
+                        float notches = Mathf.Abs(scroll) >= 10f ? scroll / 120f : scroll;
+                        zoom += notches * zoomPerNotch;
                         interacted = true;
                     }
                 }
@@ -238,7 +272,7 @@ namespace CarConfig
             {
                 _goalYaw += drag.x * orbitSensitivity;
                 _goalPitch -= drag.y * orbitSensitivity;
-                _goalDist *= 1f - zoom;
+                _goalDist *= 1f - Mathf.Clamp(zoom, -0.9f, 0.9f);
                 _goalPitch = Mathf.Clamp(_goalPitch, exterior.minPitch, exterior.maxPitch);
                 _goalDist = Mathf.Clamp(_goalDist, exterior.minDistance, exterior.maxDistance);
 
@@ -252,7 +286,7 @@ namespace CarConfig
                 _goalIYaw -= drag.x * lookSensitivity * (_iFov / 60f);
                 _goalIPitch += drag.y * lookSensitivity * (_iFov / 60f);
                 _goalIPitch = Mathf.Clamp(_goalIPitch, interior.minPitch, interior.maxPitch);
-                _goalIFov = Mathf.Clamp(_goalIFov * (1f - zoom * 2f), interior.minFov, interior.maxFov);
+                _goalIFov = Mathf.Clamp(_goalIFov * (1f - zoom), interior.minFov, interior.maxFov);
             }
         }
 
@@ -270,7 +304,8 @@ namespace CarConfig
             }
             else
             {
-                var eye = basis ? basis.TransformPoint(interior.eye) : interior.eye;
+                var seatEye = CurrentSeat.eye;
+                var eye = basis ? basis.TransformPoint(seatEye) : seatEye;
                 var rot = (basis ? basis.rotation : Quaternion.identity) * Quaternion.Euler(_iPitch, _iYaw, 0f);
                 transform.SetPositionAndRotation(eye, rot);
                 _cam.fieldOfView = _iFov;

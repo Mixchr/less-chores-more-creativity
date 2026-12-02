@@ -731,9 +731,13 @@ namespace CarConfig.EditorTools
             rig.exterior.pitch = 10f;
             rig.exterior.distance = 8.4f;
             rig.exterior.fov = 30f;
-            rig.interior.eye = new Vector3(-0.95f, 1.17f, 0f);
-            rig.interior.yaw = 90f;
-            rig.interior.pitch = 14f;
+            rig.interior.seats = new[]
+            {
+                // driver's seat (left-hand drive: +Z side), looking over the steering wheel at the dashboard
+                new CarCameraRig.Seat { name = "Front", eye = new Vector3(0.18f, 1.16f, 0.42f), yaw = 90f, pitch = 9f },
+                // centre of the rear bench, looking forward between the front seats
+                new CarCameraRig.Seat { name = "Rear", eye = new Vector3(-0.95f, 1.17f, 0f), yaw = 90f, pitch = 14f },
+            };
             rig.interior.fov = 68f;
             var blackout = FindDeep(car.transform, "blackout");
             rig.hideInInterior = blackout && blackout.GetComponent<Renderer>() ? new[] { blackout.GetComponent<Renderer>() } : Array.Empty<Renderer>();

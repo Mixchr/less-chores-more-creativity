@@ -50,8 +50,8 @@ namespace CarConfig
         UIDocument _doc;
         readonly Dictionary<ConfigSlot, Row> _rows = new();
         readonly List<(CarPreset preset, Button button)> _presetButtons = new();
-        Label _summary, _price, _model;
-        Button _tabExterior, _tabInterior, _viewButton, _doorsButton, _rotateButton;
+        Label _summary, _price, _model, _hint;
+        Button _tabExterior, _tabInterior, _viewButton, _seatButton, _doorsButton, _rotateButton;
         ScrollView _sections;
         VisualElement _fade;
         Tab _tab = Tab.Exterior;
@@ -111,6 +111,7 @@ namespace CarConfig
             _summary = root.Q<Label>("summary");
             _price = root.Q<Label>("price");
             _model = root.Q<Label>("model");
+            _hint = root.Q<Label>("hint");
             _fade = root.Q("fade");
             if (_model != null) _model.text = configurator.catalog.modelName.ToUpperInvariant();
 
@@ -135,6 +136,7 @@ namespace CarConfig
             if (_tabInterior != null) _tabInterior.clicked += () => SelectTab(Tab.Interior, true);
 
             _viewButton = root.Q<Button>("view-toggle");
+            _seatButton = root.Q<Button>("seat-toggle");
             _doorsButton = root.Q<Button>("doors-toggle");
             _rotateButton = root.Q<Button>("rotate-toggle");
             if (_viewButton != null) _viewButton.clicked += () =>
@@ -144,6 +146,7 @@ namespace CarConfig
                 cameraRig.SetView(toInterior ? CarCameraRig.View.Interior : CarCameraRig.View.Exterior);
                 SelectTab(toInterior ? Tab.Interior : Tab.Exterior, false);
             };
+            if (_seatButton != null) _seatButton.clicked += () => { if (cameraRig) cameraRig.NextSeat(); };
             if (_doorsButton != null) _doorsButton.clicked += () => { if (doors) doors.Toggle(); };
             if (_rotateButton != null) _rotateButton.clicked += () =>
             {
@@ -301,6 +304,18 @@ namespace CarConfig
                 _viewButton.text = interior ? "Exterior view" : "Interior view";
                 _viewButton.EnableInClassList("cc-selected", interior);
             }
+            if (_seatButton != null)
+            {
+                int count = cameraRig ? cameraRig.interior.seats.Length : 0;
+                _seatButton.style.display = interior && count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+                if (count > 1)
+                {
+                    var next = cameraRig.interior.seats[(cameraRig.SeatIndex + 1) % count];
+                    _seatButton.text = $"{next.name} seat";
+                }
+            }
+            if (_hint != null)
+                _hint.text = interior ? "Drag to look around  ·  Scroll to zoom" : "Drag to rotate  ·  Scroll to zoom";
             if (_doorsButton != null)
             {
                 bool open = doors && doors.IsOpen;

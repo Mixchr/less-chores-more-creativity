@@ -22,13 +22,14 @@
 
         <ui:VisualElement name="toolbar" class="cc-toolbar" picking-mode="Ignore">
             <ui:Button name="view-toggle" text="Interior view" class="cc-chip cc-tool" />
+            <ui:Button name="seat-toggle" text="Rear seat" class="cc-chip cc-tool" />
             <ui:Button name="doors-toggle" text="Open doors" class="cc-chip cc-tool" />
             <ui:Button name="rotate-toggle" text="Auto-rotate: On" class="cc-chip cc-tool" />
             <ui:Button name="reset-view" text="Reset view" class="cc-chip cc-tool" />
             <ui:Button name="randomize" text="Surprise me" class="cc-chip cc-tool" />
         </ui:VisualElement>
 
-        <ui:Label text="Drag to rotate  ·  Scroll to zoom" class="cc-hint" picking-mode="Ignore" />
+        <ui:Label name="hint" text="Drag to rotate  ·  Scroll to zoom" class="cc-hint" picking-mode="Ignore" />
         <ui:VisualElement name="fade" class="cc-fade" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
